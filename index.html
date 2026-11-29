@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101b2b" />
+  <title>NOOR — رحلة مع القرآن</title>
+  <meta name="description" content="Une expérience personnelle de lecture, mémorisation et réflexion autour du Coran." />
+  <link rel="preconnect" href="https://api.alquran.cloud" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="NOOR accueil">
+        <span class="brand-mark">ن</span><span><b>NOOR</b><small>QURANIC JOURNEY</small></span>
+      </a>
+      <div class="sidebar-label">VOTRE ESPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Accueil</button>
+        <button class="nav-item" data-view="read"><span class="nav-icon">۞</span>Lire le Coran</button>
+        <button class="nav-item" data-view="memorize"><span class="nav-icon">◈</span>Mémorisation</button>
+        <button class="nav-item" data-view="search"><span class="nav-icon">⌕</span>Explorer les ayat</button>
+        <button class="nav-item" data-view="saved"><span class="nav-icon">♡</span>Mes favoris</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="daily-mini">
+          <span class="mini-spark">✦</span>
+          <p>Un petit pas<br><strong>chaque jour.</strong></p>
+          <small>Votre chemin avec le Coran.</small>
+        </div>
+        <div class="sidebar-foot"><span class="status-dot"></span> API Coran connectée <span class="version">v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">ن</span><b>NOOR</b></div>
+        <div class="breadcrumb">Votre espace <span>/</span> <strong id="crumb">Accueil</strong></div>
+        <div class="top-actions">
+          <button class="icon-button" id="themeBtn" title="Changer le thème" aria-label="Changer le thème">◐</button>
+          <div class="profile-chip"><span class="profile-avatar">و</span><span>Mon parcours</span></div>
+        </div>
+      </header>
+
+      <section id="view-home" class="view active-view">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> ASSALAMU ALAIKUM</p>
+            <h1>Revenez au Coran,<br /><em>un verset à la fois.</em></h1>
+            <p class="welcome-copy">Un espace paisible pour lire, comprendre et mémoriser à votre rythme.</p>
+          </div>
+          <div class="date-pill"><span>✧</span> Votre chemin commence ici</div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-text">
+            <span class="hero-tag">AYAH DU JOUR <i>✦</i></span>
+            <p class="hero-arabic" dir="rtl">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا</p>
+            <p class="hero-translation">« À côté de la difficulté est, certes, une facilité. »</p>
+            <p class="hero-reference">Sourate Ash-Sharh · 94:5</p>
+            <button class="button button-light" id="openDaily">Méditer sur ce verset <span>↗</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+            <div class="art-star star-a">✧</div><div class="art-star star-b">✦</div><div class="art-star star-c">·</div>
+            <div class="art-crescent"></div><div class="art-glow"></div>
+          </div>
+          <div class="hero-bottom-line"></div>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">VOTRE ROUTINE</p><h2>Continuez votre chemin</h2></div><span class="muted-label">À votre rythme</span></div>
+        <div class="feature-grid">
+          <button class="feature-card" data-view="read"><span class="feature-icon icon-read">۞</span><span class="feature-arrow">↗</span><h3>Lire</h3><p>Retrouvez les sourates et poursuivez votre lecture.</p><span class="feature-link">Ouvrir le Mushaf <b>→</b></span></button>
+          <button class="feature-card" data-view="memorize"><span class="feature-icon icon-memorize">◈</span><span class="feature-arrow">↗</span><h3>Mémoriser</h3><p>Cachez les ayat, récitez de mémoire, puis révélez.</p><span class="feature-link">Commencer une révision <b>→</b></span></button>
+          <button class="feature-card" data-view="search"><span class="feature-icon icon-explore">⌕</span><span class="feature-arrow">↗</span><h3>Explorer</h3><p>Recherchez un mot ou une expression dans le Coran.</p><span class="feature-link">Explorer les ayat <b>→</b></span></button>
+        </div>
+        <div class="bottom-panels">
+          <div class="panel progress-panel">
+            <div class="panel-title"><div><p class="eyebrow">VOTRE PROGRESSION</p><h3>Chaque ayah compte</h3></div><span class="panel-symbol">✧</span></div>
+            <div class="progress-stats"><div><strong id="savedCount">0</strong><span>Favoris</span></div><div><strong id="readCount">0</strong><span>Ayat consultées</span></div><div><strong id="reviewCount">0</strong><span>Révisions</span></div></div>
+            <div class="progress-track"><span id="progressBar"></span></div><p class="progress-note">Votre progression est enregistrée sur cet appareil.</p>
+          </div>
+          <div class="panel quote-panel"><span class="quote-mark">“</span><p class="quote-ar" dir="rtl">وَقُل رَّبِّ زِدْنِي عِلْمًا</p><p class="quote-fr">« Et dis : Seigneur, accroît mes connaissances ! »</p><small>Ta-Ha · 20:114</small></div>
+        </div>
+      </section>
+
+      <section id="view-read" class="view">
+        <div class="page-heading"><p class="eyebrow">LE TEXTE SACRÉ</p><h1>Lire le <em>Coran</em></h1><p>Choisissez une sourate et prenez le temps de lire.</p></div>
+        <div class="reader-toolbar panel">
+          <label class="select-wrap"><span>SOURATE</span><select id="surahSelect"><option value="">Chargement des sourates…</option></select></label>
+          <label class="select-wrap"><span>TRADUCTION</span><select id="translationSelect"><option value="fr.hamidullah">Français — Hamidullah</option><option value="en.sahih">English — Sahih International</option></select></label>
+          <button class="button button-primary" id="loadSurah">Afficher <span>→</span></button>
+        </div>
+        <div id="surahInfo" class="surah-banner hidden"></div>
+        <div id="readerStatus" class="status-message">Choisissez une sourate pour commencer.</div>
+        <div id="verses" class="verses-list"></div>
+      </section>
+
+      <section id="view-memorize" class="view">
+        <div class="page-heading"><p class="eyebrow">APPRENTISSAGE ACTIF</p><h1>La voie de la <em>mémorisation</em></h1><p>Essayez de réciter avant de révéler le texte.</p></div>
+        <div class="memorize-layout">
+          <div class="panel memorize-main">
+            <div class="memorize-top"><span class="soft-tag">RÉVISION PERSONNELLE</span><span id="memoryPosition">Ayah 1</span></div>
+            <label class="select-wrap"><span>SOURATE À RÉVISER</span><select id="memorySurah"></select></label>
+            <div id="memoryVerse" class="memory-verse" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <p id="memoryTranslation" class="memory-translation">Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.</p>
+            <div class="memory-actions"><button class="button button-primary" id="hideReveal">Masquer le verset</button><button class="button button-outline" id="nextMemory">Verset suivant →</button></div>
+            <p class="memory-tip">Conseil : récitez à voix basse, puis révélez le texte pour vérifier.</p>
+          </div>
+          <div class="panel memory-side"><div class="side-icon">✧</div><h3>Réviser avec présence</h3><p>La mémorisation est un chemin. Avancez doucement et revenez régulièrement sur les ayat déjà apprises.</p><div class="memory-counter"><strong id="reviewTotal">0</strong><span>révisions effectuées</span></div></div>
+        </div>
+      </section>
+
+      <section id="view-search" class="view">
+        <div class="page-heading"><p class="eyebrow">DÉCOUVRIR LE TEXTE</p><h1>Explorer les <em>ayat</em></h1><p>Recherchez un mot dans le texte coranique.</p></div>
+        <div class="search-box panel"><span class="search-symbol">⌕</span><input id="searchInput" type="search" placeholder="Ex. patience, الرحمة, نور…" /><button class="button button-primary" id="searchBtn">Rechercher</button></div>
+        <p class="search-hint">La recherche utilise l’API AlQuran Cloud. Les résultats affichent la référence de chaque verset.</p>
+        <div id="searchStatus" class="status-message"></div><div id="searchResults" class="verses-list"></div>
+      </section>
+
+      <section id="view-saved" class="view">
+        <div class="page-heading"><p class="eyebrow">VOTRE COLLECTION</p><h1>Mes <em>favoris</em></h1><p>Les ayat que vous souhaitez retrouver et relire.</p></div>
+        <div id="savedStatus" class="status-message"></div><div id="savedVerses" class="verses-list"></div>
+      </section>
+
+      <footer class="app-footer"><span>NOOR <i>✧</i> Quranic Journey</span><span>Le Coran · Lecture · Mémorisation</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
